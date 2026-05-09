@@ -1,0 +1,10 @@
+<nav class="workspace-nav panel">
+  <div>
+    <strong>{{ workspace.name }}</strong>
+    <span>{{ workspace.currency }}</span>
+  </div>
+  <a href="/workspaces/{{ workspace.id }}/transactions">Transactions</a>
+  <a href="/workspaces/{{ workspace.id }}/journal">General Journal</a>
+  <a href="/workspaces/{{ workspace.id }}/ledger">Ledger</a>
+  <a href="/dashboard">Switch Workspace</a>
+</nav>

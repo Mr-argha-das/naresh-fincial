@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}General Journal · {{ workspace.name }}{% endblock %}
+{% block content %}
+{% include "accounting/_workspace_nav.html" %}
+<section class="panel table-panel">
+  <div class="panel-head"><h1>General Journal</h1></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Reference</th><th>Account</th><th>Debit</th><th>Credit</th><th>Description</th></tr></thead>
+      <tbody>
+        {% for entry in entries %}
+          {% for line in entry.lines %}
+          <tr>
+            <td>{{ entry.date.strftime("%d %b %Y") }}</td>
+            <td>{{ entry.reference_no or "-" }}</td>
+            <td>{{ line.account_name }}</td>
+            <td>{{ workspace.currency }} {{ line.debit|money }}</td>
+            <td>{{ workspace.currency }} {{ line.credit|money }}</td>
+            <td>{{ entry.description }}</td>
+          </tr>
+          {% endfor %}
+        {% else %}
+        <tr><td colspan="6" class="muted center">No journal entries yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
